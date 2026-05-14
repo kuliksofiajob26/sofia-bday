@@ -456,9 +456,10 @@
       text-align: center; padding: 28px 24px 40px;
       color: var(--muted); font-size: 13px; position: relative; z-index: 1;
     }
-    footer .sig {
-      font-family: 'Dancing Script', cursive;
-      font-size: 22px; color: var(--olive);
+        footer .sig {
+      font-family: inherit;
+      font-size: 15px; font-weight: 600;
+      color: var(--olive); letter-spacing: -.2px;
     }
 
     /* ─── ANIMATIONS ─── */
@@ -720,8 +721,8 @@
           </label>
         </div>
 
-        <!-- plus one name -->
-        <div class="ios-row">
+               <!-- plus one name (показывается только если включён тумблер) -->
+        <div class="ios-row" id="row-plus-name" style="display:none;">
           <div class="ios-row-label">Как зовут спутника</div>
           <input type="text" id="f-plus-name" placeholder="Имя">
         </div>
@@ -758,7 +759,7 @@
 
 <!-- ═══════════ FOOTER ═══════════ -->
 <footer>
-  <p><span class="sig">Всё пака! Увидимся!</span></p>
+  <p><span class="sig">Навайбкодила эту страницу и&nbsp;радуюсь. Всё пака! Увидимся!!</span></p>
 </footer>
 
 <script type="module">
@@ -868,7 +869,14 @@
       alert('Не удалось отправить. Попробуй ещё раз 🌸');
     }
   };
-
+  /* ── plus-one row toggle ── */
+  document.getElementById('f-plus').addEventListener('change', (e) => {
+    const row = document.getElementById('row-plus-name');
+    row.style.display = e.target.checked ? '' : 'none';
+    if (!e.target.checked) {
+      document.getElementById('f-plus-name').value = '';
+    }
+  });
   /* ── realtime guest list (имена + спутники, без треков) ── */
   function pluralize(n, forms) {
     const mod10 = n % 10, mod100 = n % 100;
