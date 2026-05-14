@@ -496,10 +496,24 @@
     .reveal-child.in > *:nth-child(4) { opacity:1;transform:none;transition-delay:.35s; }
     .reveal-child.in > *:nth-child(5) { opacity:1;transform:none;transition-delay:.45s; }
 
-    @media (max-width: 480px) {
-      .hero { padding: 32px 20px 48px; }
-      .ios-row-label { min-width: 90px; }
-    }
+   @media (max-width: 480px) {
+  .hero { padding: 32px 20px 48px; }
+  .ios-row-label { min-width: 90px; }
+
+  /* cards: на узких экранах раскладка в столбик */
+  section { padding: 32px 16px; }
+  .card {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 18px 20px;
+    gap: 14px;
+  }
+  .card > div:first-child { width: 100%; }
+  .cal-btn, .map-btn, .outfit-btn, .wish-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
   </style>
 </head>
 <body class="gated">
